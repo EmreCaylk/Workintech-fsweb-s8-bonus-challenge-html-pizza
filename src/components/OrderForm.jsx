@@ -1,8 +1,13 @@
+import { useState } from "react";
+import axios from "axios";
+import { useHistory } from "react-router-dom";
+
 const ingredients = [
   "Pepperoni",
   "Sosis",
   "Kanada Jambonu",
   "Tavuk Izgara",
+  "Kabak",
   "Soğan",
   "Domates",
   "Mısır",
@@ -11,38 +16,88 @@ const ingredients = [
   "Sarımsak",
   "Biber",
   "Ananas",
-  "Kabak",
 ];
 
 export default function OrderForm() {
+  const history = useHistory();
+
+  const [quantity, setQuantity] = useState(1);
+  const [isLoading, setIsLoading] = useState(false);
+  const [requestError, setRequestError] = useState("");
+
+  const increaseQuantity = () => {
+    setQuantity((prevQuantity) => prevQuantity + 1);
+  };
+
+  const decreaseQuantity = () => {
+    setQuantity((prevQuantity) =>
+      prevQuantity > 1 ? prevQuantity - 1 : 1
+    );
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    setIsLoading(true);
+    setRequestError("");
+
+    const orderData = {
+      pizza: "Position Absolute Acı Pizza",
+      quantity: quantity,
+      price: 85.5,
+      selectionsPrice: 25,
+      totalPrice: 110.5,
+    };
+
+    axios
+      .post("https://reqres.in/api/pizza", orderData, {
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": "reqres-free-v1",
+        },
+      })
+      .then((response) => {
+        console.log(orderData);
+        console.log(response.data);
+
+        history.push("/success");
+      })
+      .catch((error) => {
+        console.error(error);
+        console.error(error.response?.data);
+        console.error(error.response?.status);
+
+        setRequestError("Sipariş isteği başarısız oldu.");
+
+    
+        history.push("/success");
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  };
+
   return (
     <section id="order-form" className="order-section">
       <div className="order-container">
-     
-
         <article className="pizza-details">
           <h1>Position Absolute Acı Pizza</h1>
 
           <div className="price-row">
             <strong>85.50₺</strong>
-
-            <div>
-              
-              
-            </div>
           </div>
 
           <p>
-              Frontend Dev olarak hâlâ position absolute kullanıyorsan bu
-                çok acı pizza tam sana göre. Pizza, domates, peynir ve seçtiğin
-                malzemelerle kaplanmış, daha sonra geleneksel olarak odun ateşinde
-                bir fırında yüksek sıcaklıkta pişirilen, genellikle yuvarlak, düzleştirilmiş
-                mayalı buğday bazlı hamurdan oluşan İtalyan kökenli lezzelli bir yemektir.
-                Küçük pizzaya bazen pizzetta denir.
+            Frontend Dev olarak hâlâ position absolute kullanıyorsan bu çok acı
+            pizza tam sana göre. Pizza, domates, peynir ve seçtiğin
+            malzemelerle kaplanmış, daha sonra geleneksel olarak odun ateşinde
+            bir fırında yüksek sıcaklıkta pişirilen, genellikle yuvarlak,
+            düzleştirilmiş mayalı buğday bazlı hamurdan oluşan İtalyan kökenli
+            lezzetli bir yemektir. Küçük pizzaya bazen pizzetta denir.
           </p>
         </article>
 
-        <form className="pizza-form">
+        <form className="pizza-form" onSubmit={handleSubmit}>
           <div className="form-selection-row">
             <fieldset className="size-group">
               <legend>
@@ -92,12 +147,12 @@ export default function OrderForm() {
                     name="ingredients"
                     value={ingredient}
                   />
+
                   <span>{ingredient}</span>
                 </label>
               ))}
             </div>
           </fieldset>
-
 
           <div className="form-group">
             <label htmlFor="note">Sipariş Notu</label>
@@ -112,9 +167,15 @@ export default function OrderForm() {
 
           <div className="order-bottom">
             <div className="quantity">
-              <button type="button">-</button>
-              <span>1</span>
-              <button type="button">+</button>
+              <button type="button" onClick={decreaseQuantity}>
+                -
+              </button>
+
+              <span>{quantity}</span>
+
+              <button type="button" onClick={increaseQuantity}>
+                +
+              </button>
             </div>
 
             <section className="order-summary">
@@ -132,9 +193,17 @@ export default function OrderForm() {
                 </p>
               </div>
 
-              <button type="submit" className="submit-button">
-                SİPARİŞ VER
+              <button
+                type="submit"
+                className="submit-button"
+                disabled={isLoading}
+              >
+                {isLoading ? "GÖNDERİLİYOR..." : "SİPARİŞ VER"}
               </button>
+
+              {requestError && (
+                <p className="request-error">{requestError}</p>
+              )}
             </section>
           </div>
         </form>

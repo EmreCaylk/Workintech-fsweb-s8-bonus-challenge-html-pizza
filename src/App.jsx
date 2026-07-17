@@ -1,21 +1,22 @@
-import Header from "./Components/Header";
-import OrderForm from "./Components/OrderForm";
-import BottomImages from "./Components/BottomImages";
-import Footer from "./Components/Footer";
+import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
+
+import Home from "./pages/Home";
+import Success from "./pages/Success";
 
 import "./App.css";
 
 export default function App() {
   return (
-    <div className="page">
-      <Header />
+    <Router>
+      <Switch>
+        <Route exact path="/">
+          <Home />
+        </Route>
 
-      <main>
-        <OrderForm />
-        <BottomImages />
-      </main>
-
-      <Footer />
-    </div>
+        <Route path="/success">
+          <Success />
+        </Route>
+      </Switch>
+    </Router>
   );
 }
