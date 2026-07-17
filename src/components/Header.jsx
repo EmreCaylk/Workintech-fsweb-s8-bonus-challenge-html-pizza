@@ -1,17 +1,16 @@
 
 
 
-
 export default function Header() {
   return (
     <header className="site-header">
-      <nav className="header-nav">
-        <a href="/" className="logo">
-          Teknolojik Yemekler
-        </a>
+      <div className="header-container">
+        <h1 className="logo">Teknolojik Yemekler</h1>
 
-        <a href="#order-form">Sipariş Oluştur</a>
-      </nav>
+        <p className="breadcrumb">
+          Anasayfa / <strong>Sipariş Oluştur</strong>
+        </p>
+      </div>
     </header>
   );
 }

@@ -18,11 +18,7 @@ export default function OrderForm() {
   return (
     <section id="order-form" className="order-section">
       <div className="order-container">
-        <nav className="breadcrumb">
-          <a href="/">Anasayfa</a>
-          <span>/</span>
-          <strong>Sipariş Oluştur</strong>
-        </nav>
+     
 
         <article className="pizza-details">
           <h1>Position Absolute Acı Pizza</h1>
@@ -31,15 +27,18 @@ export default function OrderForm() {
             <strong>85.50₺</strong>
 
             <div>
-              <span>4.9</span>
-              <span>(200)</span>
+              
+              
             </div>
           </div>
 
           <p>
-            Frontend Dev olarak hâlâ position absolute kullanıyorsan bu çok acı
-            pizza tam sana göre. Pizza, domates, peynir ve seçtiğin malzemelerle
-            hazırlanır.
+              Frontend Dev olarak hâlâ position absolute kullanıyorsan bu
+                çok acı pizza tam sana göre. Pizza, domates, peynir ve seçtiğin
+                malzemelerle kaplanmış, daha sonra geleneksel olarak odun ateşinde
+                bir fırında yüksek sıcaklıkta pişirilen, genellikle yuvarlak, düzleştirilmiş
+                mayalı buğday bazlı hamurdan oluşan İtalyan kökenli lezzelli bir yemektir.
+                Küçük pizzaya bazen pizzetta denir.
           </p>
         </article>
 
@@ -99,19 +98,6 @@ export default function OrderForm() {
             </div>
           </fieldset>
 
-          <div className="form-group">
-            <label htmlFor="name">
-              İsminiz <span>*</span>
-            </label>
-
-            <input
-              id="name"
-              type="text"
-              name="name"
-              minLength="3"
-              placeholder="İsminizi yazınız"
-            />
-          </div>
 
           <div className="form-group">
             <label htmlFor="note">Sipariş Notu</label>
